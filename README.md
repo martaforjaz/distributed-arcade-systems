@@ -1,10 +1,16 @@
 # Distributed Arcade Systems Coursework
 
-A multiplayer terminal application must coordinate concurrent commands and keep remote displays consistent.
+I built this group project with João Pedro Fonseca for Systems Programming at Instituto Superior Técnico. Our goal was to coordinate a C server and terminal clients with ZeroMQ, then broadcast state and scores. I verified that all four components build on Linux and that a client can connect, receive a player ID, and disconnect.
 
 ## Project
 
-The Systems Programming submission demonstrates a C server, terminal clients, ZeroMQ messaging, and a Protocol Buffers score component. Marta Forjaz Pereira and João Pedro Fonseca completed the original group project at Instituto Superior Técnico in 2024–25. This archive documents the submitted networking and concurrency work.
+We used request/reply messages for player commands, publish/subscribe for game state, and Protocol Buffers for score updates. I included the architecture and runnable Linux build so the message flow can be followed from the terminal.
+
+## Terminal demo
+
+![Terminal output showing the server starting and the client connecting, receiving a player ID, and disconnecting](figures/terminal-demo.gif)
+
+I rendered the animation from the [actual Linux job output](https://github.com/martaforjaz/distributed-arcade-systems/actions/runs/46331808160). The [transcript](figures/terminal-demo.txt) shows the connection flow one client at a time.
 
 ![ZeroMQ request, state, and score message flow](figures/architecture.svg)
 
