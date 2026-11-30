@@ -12,6 +12,8 @@ We used request/reply messages for player commands, publish/subscribe for game s
 
 I rendered the animation from the [actual Linux job output](https://github.com/martaforjaz/distributed-arcade-systems/actions/runs/46331808160). The [transcript](figures/terminal-demo.txt) shows the connection flow one client at a time.
 
+I removed per-player heap allocations from score serialization and pack the protobuf directly into a ZeroMQ message. The [Linux build and connection checks](https://github.com/martaforjaz/distributed-arcade-systems/actions/runs/46333955702) passed after the change.
+
 ![ZeroMQ request, state, and score message flow](figures/architecture.svg)
 
 [Vector figure](figures/architecture.pdf)
