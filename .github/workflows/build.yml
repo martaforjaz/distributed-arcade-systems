@@ -1,0 +1,16 @@
+name: Build coursework components
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y libncurses-dev libzmq3-dev libprotobuf-c-dev
+      - run: make
+      - run: |
+          test -x game-server/game-server
+          test -x astronaut-client/astronaut-client
+          test -x astronaut-display-client/astronaut-display-client
+          test -x outer-space-display/outer-space-display
