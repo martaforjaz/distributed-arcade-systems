@@ -1,0 +1,13 @@
+syntax = "proto2";
+
+package spacegame;
+
+
+message PlayerScore {
+    required string id = 1;
+    required int32 score = 2;
+}
+
+message ScoreUpdate {
+  repeated PlayerScore scores = 1; 
+}
