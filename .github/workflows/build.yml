@@ -14,3 +14,13 @@ jobs:
           test -x astronaut-client/astronaut-client
           test -x astronaut-display-client/astronaut-display-client
           test -x outer-space-display/outer-space-display
+      - name: Exercise client connection and disconnect
+        env:
+          TERM: xterm
+        run: |
+          timeout 12s script -q -e -c ./game-server/game-server /tmp/course-server.log < /dev/null &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          sleep 2
+          printf 'q' | timeout 6s script -q -e -c ./astronaut-client/astronaut-client /tmp/course-client.log
+          grep -a 'Connected with character:' /tmp/course-client.log
