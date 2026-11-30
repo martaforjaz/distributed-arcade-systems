@@ -247,18 +247,22 @@ void remove_astronaut(char id, WINDOW *game_win, WINDOW *score_win) {
 }
 
 // Function to broadcast scores
-void broadcast_scores() {
+void broadcast_scores(void) {
    Spacegame__ScoreUpdate update = SPACEGAME__SCORE_UPDATE__INIT;
-   Spacegame__PlayerScore **scores = malloc(sizeof(Spacegame__PlayerScore*) * MAX_PLAYERS);
-   int score_count = 0;
+   Spacegame__PlayerScore entries[MAX_PLAYERS];
+   Spacegame__PlayerScore *scores[MAX_PLAYERS];
+   char ids[MAX_PLAYERS][2];
+   size_t score_count = 0;
    
    for (int i = 0; i < MAX_PLAYERS; i++) {
        if (astronauts[i].id != '\0') {
-           scores[score_count] = malloc(sizeof(Spacegame__PlayerScore));
-           spacegame__player_score__init(scores[score_count]);
-           scores[score_count]->id = malloc(2);
-           snprintf(scores[score_count]->id, 2, "%c", astronauts[i].id);
-           scores[score_count]->score = astronauts[i].score;
+           Spacegame__PlayerScore *entry = &entries[score_count];
+           spacegame__player_score__init(entry);
+           ids[score_count][0] = astronauts[i].id;
+           ids[score_count][1] = '\0';
+           entry->id = ids[score_count];
+           entry->score = astronauts[i].score;
+           scores[score_count] = entry;
            score_count++;
        }
    }
@@ -267,18 +271,12 @@ void broadcast_scores() {
    update.scores = scores;
    
    size_t len = spacegame__score_update__get_packed_size(&update);
-   uint8_t *buf = malloc(len);
-   spacegame__score_update__pack(&update, buf);
-   
-   // Send score update even with zero scores to trigger cleanup
-   zmq_send(score_publisher, buf, len, 0);
-   
-   for (int i = 0; i < score_count; i++) {
-       free(scores[i]->id);
-       free(scores[i]);
-   }
-   free(scores);
-   free(buf);
+   zmq_msg_t message;
+   if (zmq_msg_init_size(&message, len) != 0)
+       return;
+   spacegame__score_update__pack(&update, zmq_msg_data(&message));
+   zmq_msg_send(&message, score_publisher, 0);
+   zmq_msg_close(&message);
 }
 
 // Function for zap
