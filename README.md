@@ -22,3 +22,7 @@ make
 ```
 
 The other terminal views are `./outer-space-display/outer-space-display` and `./astronaut-display-client/astronaut-display-client`. Run on an isolated local network. The top-level build enables optimization and compiles all four components. The [Linux workflow](https://github.com/martaforjaz/distributed-arcade-systems/actions/workflows/build.yml) validates the build and exercises client connection and disconnect in a pseudo-terminal.
+
+![Example client connection and Linux workflow checks](figures/example-and-metrics.svg)
+
+[Verification counts](figures/verification.json) and [vector PDF](figures/example-and-metrics.pdf). Counts reflect the Linux workflow, with figures styled after [figures4papers](https://github.com/ChenLiu-1996/figures4papers).
