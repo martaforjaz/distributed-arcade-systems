@@ -4,7 +4,11 @@ A multiplayer terminal application must coordinate concurrent commands and keep 
 
 ## Project
 
-The Systems Programming submission demonstrates a C server, terminal clients, ZeroMQ messaging, and a Protocol Buffers score component. This archive documents the submitted networking and concurrency work.
+The Systems Programming submission demonstrates a C server, terminal clients, ZeroMQ messaging, and a Protocol Buffers score component. Marta Forjaz Pereira and João Pedro Fonseca completed the original group project at Instituto Superior Técnico in 2024–25. This archive documents the submitted networking and concurrency work.
+
+![ZeroMQ request, state, and score message flow](figures/architecture.svg)
+
+[Vector figure](figures/architecture.pdf)
 
 ## Reproduce
 
@@ -17,4 +21,4 @@ make
 ./astronaut-client/astronaut-client
 ```
 
-The other terminal views are `./outer-space-display/outer-space-display` and `./astronaut-display-client/astronaut-display-client`. Run on an isolated local network. The top-level build enables optimization and compiles all four components. The Linux workflow validates the build and exercises client connection and disconnect in a pseudo-terminal.
+The other terminal views are `./outer-space-display/outer-space-display` and `./astronaut-display-client/astronaut-display-client`. Run on an isolated local network. The top-level build enables optimization and compiles all four components. The [Linux workflow](https://github.com/martaforjaz/distributed-arcade-systems/actions/workflows/build.yml) validates the build and exercises client connection and disconnect in a pseudo-terminal.
